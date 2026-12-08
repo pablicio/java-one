@@ -1,4 +1,4 @@
-# Java One — companion source code
+# Java One
 
 <p align="center">
   <a href="../README.md"><img src="https://img.shields.io/badge/PT-Português-6b7280?style=for-the-badge" alt="Português"></a>
@@ -6,76 +6,70 @@
   <a href="README.md"><img src="https://img.shields.io/badge/EN-English-1D4ED8?style=for-the-badge" alt="English"></a>
 </p>
 
-
 <p align="center">
-  <a href="https://www.pensarbem.com.br/java-one-en"><img src="../docs/covers/java-one-en.png" alt="Cover Java One From the first println to a REST API in production" width="180"></a>
-  <a href="https://www.pensarbem.com.br/java-one-v2"><img src="../docs/covers/java-one-v2-en.png" alt="Cover Java One Volume 2 · Engineering in Production" width="180"></a>
+  <a href="https://www.pensarbem.com.br/java-one-en"><img src="../docs/covers/java-one-en.png" alt="Java One cover" width="180"></a>
+  <a href="https://www.pensarbem.com.br/java-one-v2"><img src="../docs/covers/java-one-v2-en.png" alt="Java One volume 2 cover" width="180"></a>
 </p>
 
-**From the first println to a REST API in production — then the engineering that survives the night shift.**
 
-Official examples, Docker images and final projects for the **Java One** series from [Editora Pensar Bem](https://www.pensarbem.com.br/tecnologia). The e-book is not in this repository. What you get here is the code the book builds, chapter by chapter, so you can run it, break it and fix it.
+Aurora Commerce needs a catalog another company can call. Volume 1 teaches Java by building that API: from the first `println` to JWT, through Spring Boot, JPA, validation and tests. Volume 2 takes the same live API and deals with what CRUD never taught — the query that hurts, cache, queue, load, the OpenTelemetry trail.
 
 <p align="center">
-  [![Preview and buy](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-en)
+  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-en)
   [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HK8KY66C)
-  [![Portuguese edition](https://img.shields.io/badge/Edição-português-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one)
 </p>
 <p align="center">
-  [![Preview and buy](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-v2)
+  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-v2)
   [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HRVFBHTW)
-  [![Portuguese edition](https://img.shields.io/badge/Edição-português-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-v2)
 </p>
 
-## Why this repository exists
+## The system the two volumes build
 
-Every Pensar Bem programming book teaches by building a real system. This repository is the lab bench: one folder per chapter, the file as it stood at that point in the story, a Dockerfile with pinned versions, and a final project when the volume ships a full system.
-
-Search terms this archive is built to answer: source code Java Spring Boot REST API JPA PostgreSQL JWT tests Docker.
-
-## Volumes in this repository
-
-| Book | Folder | Page |
-|---|---|---|
-| Java One · From the first println to a REST API in production | [../pt/v1/](../pt/v1/) | [https://www.pensarbem.com.br/java-one](https://www.pensarbem.com.br/java-one) |
-| Java One · Volume 2 · Engineering in Production | [../pt/v2/](../pt/v2/) | [https://www.pensarbem.com.br/java-one-v2](https://www.pensarbem.com.br/java-one-v2) |
-
-## How to run it
-
-1. Clone this repository.
-2. Open the volume folder. English trees live under `en/v1` when the English edition has its own filenames; otherwise use `pt/v1` (chapter slugs match the Portuguese edition, which the English book also uses).
-3. Follow that folder's README for the Docker command.
-
-```bash
-git clone <this-repo-url> java-one
-cd java-one/pt/v1
+```mermaid
+flowchart TB
+  subgraph v1 [Volume 1 · Aurora Comércio]
+    HTTP[HTTP JSON] --> CTL[Controller]
+    CTL --> SVC[Service]
+    SVC --> REPO[Repository]
+    CTL --> JWT[JWT / Spring Security]
+    REPO --> PG[(PostgreSQL)]
+  end
+  subgraph v2 [Volume 2 · produção]
+    API[API do volume 1] --> CACHE[Cache]
+    API --> FILA[Fila]
+    API --> OTEL[OpenTelemetry]
+    OTEL --> PROM[Prometheus]
+    CI[CI] --> K6[k6 · carga]
+  end
+  v1 --> v2
 ```
 
-In PowerShell the Docker volume is `"${PWD}:/projeto"`.
 
-## The book, not the zip
+## How to follow the book
 
-PDF and EPUB — story, commented failures and a free preview — live at [pensarbem.com.br/tecnologia](https://www.pensarbem.com.br/tecnologia). If a file appears in more than one chapter, each chapter folder keeps the version from that point in the book.
+The e-book teaches; this folder lets the program run. Open `pt/v1`, build the image and start a shell. Each chapter has an examples folder — the file **as it stood at that point in the story**, not the finished system.
 
-### Java One — From the first println to a REST API in production
+```bash
+cd pt/v1
+docker build -t book .
+docker run --rm -it -v "${PWD}:/projeto" book bash
+```
 
-Java from scratch to a complete REST API: Spring Boot, PostgreSQL, JPA, validation, JWT, tests and Docker. A single project grows chapter by chapter — no loose examples, no theory before it is needed.
-
-Code: `pt/v1/` (Portuguese filenames, same programs). Book: [https://www.pensarbem.com.br/java-one](https://www.pensarbem.com.br/java-one).
-### Java One — Volume 2 · Engineering in Production
-
-Northstar Market's API leaves CRUD behind and enters real production: module boundaries, the order domain, a query that hurts, cache, a queue, consistency, OAuth2, load tests, observability and the moment to extract a service. The second volume of Java One — this is no longer Spring Boot; it is the decision behind a system that is already live.
-
-Code: `pt/v2/` (Portuguese filenames, same programs). Book: [https://www.pensarbem.com.br/java-one-v2](https://www.pensarbem.com.br/java-one-v2).
+In PowerShell the volume is `"${PWD}:/projeto"`. The final project, when present, is the whole system at the last chapter — useful once you have built the pieces.
 
 
-## Languages
+Volume 2 lives in [`pt/v2/`](../pt/v2/).
 
-- **Português:** [../README.md](../README.md) and code under `pt/`.
-- **English:** this page. English-named sources, when they exist, live under `en/`.
+## How this book connects
+
+- **[Java One · volume 2](../pt/v2/)** — the same API, now with cache, queue, load and what the night shift sees
+- **[SQL One](../../sql-one/en/README.md)** — the SQL JPA writes — and what happens when the query hurts
+- **[Docker One](../../docker-one/en/README.md)** — the image that takes the API off the chapter's machine
+- **[CI/CD One](../../cicd-one/en/README.md)** — the pipeline volume 2 assumes once the API has tests
+- **[Linux One](../../linux-one/en/README.md)** — the shell where `mvn` and `docker` actually run
 
 ## License
 
-Companion code is MIT (Thiago Nogueira / Editora Pensar Bem). Book text, covers and art belong to the publisher and are not in this repository.
+Companion code is MIT (Thiago Nogueira / Editora Pensar Bem). Book text, covers and art belong to the publisher.
 
 — [Editora Pensar Bem](https://www.pensarbem.com.br) · [technology catalog](https://www.pensarbem.com.br/tecnologia)

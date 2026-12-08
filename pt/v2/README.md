@@ -1,4 +1,4 @@
-# Java One — Volume 2 · Engenharia em produção
+# Java One · volume 2
 
 <p align="center">
   <a href="../../README.md"><img src="https://img.shields.io/badge/PT-Português-009739?style=for-the-badge" alt="Português"></a>
@@ -6,57 +6,42 @@
   <a href="../../en/README.md"><img src="https://img.shields.io/badge/EN-English-6b7280?style=for-the-badge" alt="English"></a>
 </p>
 
-
 <p align="center">
-  <a href="https://www.pensarbem.com.br/java-one-v2">
-    <img src="../../docs/covers/java-one-v2.png" alt="Capa do livro Java One Volume 2 · Engenharia em produção, Editora Pensar Bem" width="260">
-  </a>
+  <a href="https://www.pensarbem.com.br/java-one-v2"><img src="../../docs/covers/java-one-v2.png" alt="Capa Java One volume 2" width="220"></a>
 </p>
-
 
 <p align="center">
   [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-v2)
   [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HRVFBHTW)
 </p>
 
-Código-fonte oficial para acompanhar o livro **Java One: Volume 2 · Engenharia em produção**. Exemplos por capítulo, ambiente Docker e o projeto que o livro constrói. O e-book (PDF/EPUB) fica em [https://www.pensarbem.com.br/java-one-v2](https://www.pensarbem.com.br/java-one-v2).
+A API do volume 1 está no ar. Agora a consulta dói, o cache mente, a fila enche e alguém pede o rastilho do pedido das 3h. Este volume é engenharia em produção: limites de módulo, carga com k6, OpenTelemetry, Prometheus, o CI.
 
-A API da Aurora Comércio sai do CRUD e entra em produção de verdade: limites de módulo, domínio de pedido, consulta que dói, cache, fila, consistência, OAuth2, teste de carga, observabilidade e a hora de extrair um serviço. O segundo volume de Java One — não é mais Spring Boot; é a decisão por trás do sistema que já está no ar.
-
-## Como executar
-
-Abra esta pasta no terminal. Com o Docker instalado e aberto:
-
-```bash
-docker build -t java-one-v2 .
-docker run --rm -it -v "${PWD}:/projeto" java-one-v2 bash
+```mermaid
+flowchart LR
+  API[API] --> CACHE[Cache]
+  API --> FILA[Fila]
+  API --> OTEL[OpenTelemetry]
+  OTEL --> PROM[Prometheus]
+  CI[CI] --> K6[k6]
 ```
 
-No PowerShell o volume é `"${PWD}:/projeto"`.
 
-Cada capítulo do livro tem uma pasta em `capitulos/` (ou o equivalente deste volume). Entre na pasta do capítulo que está lendo e rode o arquivo. O primeiro é:
+## Como acompanhar o livro
 
-`capitulos/ (16 arquivos)`
+O e-book ensina; esta pasta deixa o programa rodando. Entre em `.`, construa a imagem e abra um terminal nela. Cada capítulo do livro tem uma pasta de exemplos — a versão do arquivo **naquele ponto da história**, não a versão final.
 
-## O que tem neste volume
+```bash
+cd .
+docker build -t livro .
+docker run --rm -it -v "${PWD}:/projeto" livro bash
+```
 
-- `capitulos/` — um arquivo por exemplo, na ordem do livro
-- `Dockerfile` — versões fixadas para repetir a saída da página
-- projeto final, quando o volume fecha um sistema (`projeto-final/`, `projeto/` ou equivalente)
-
-### Arquivos por capítulo
-
-Os exemplos deste volume estão nas pastas de projeto listadas acima.
+No PowerShell o volume é `"${PWD}:/projeto"`. O projeto final, quando existe, é o sistema inteiro no estado do último capítulo — útil para ver o desenho completo depois de ter construído as peças.
 
 
-Se um arquivo aparece em mais de um capítulo, a pasta de cada capítulo guarda a versão daquele ponto do livro.
+## Com quem este livro conversa
 
-## Comprar o livro
-
-- Página e prévia: [https://www.pensarbem.com.br/java-one-v2](https://www.pensarbem.com.br/java-one-v2)
-- Catálogo de tecnologia: [https://www.pensarbem.com.br/tecnologia](https://www.pensarbem.com.br/tecnologia)
-- Amazon: [https://www.amazon.com.br/dp/B0HRVFBHTW](https://www.amazon.com.br/dp/B0HRVFBHTW)
-
-Série completa: [README da série](../../README.md).
-
-Fonte: Editora Pensar Bem · https://www.pensarbem.com.br
+- **[Volume 1](../v1/)** — a API que este volume opera
+- **[CI/CD One](../../../cicd-one/)** — o pipeline por trás do CI desta pasta
+- **[Docker One](../../../docker-one/)** — o que a imagem de produção precisa ter
