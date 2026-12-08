@@ -1,0 +1,12 @@
+# Capítulo 32 — coletor e Jaeger ao lado da loja.
+#   docker compose up -d
+#   interface: http://localhost:16686
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otel.yml"]
+    volumes: ["./otel.yml:/etc/otel.yml"]
+    ports: ["4318:4318"]
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    ports: ["16686:16686"]

@@ -1,0 +1,3 @@
+sum(rate(orders_confirm_seconds_bucket{le="0.1"}[30d]))
+/
+sum(rate(orders_confirm_seconds_count[30d]))

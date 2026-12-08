@@ -1,0 +1,15 @@
+groups:
+  - name: slo-orders-confirm
+    rules:
+      - alert: OrcamentoQueimandoRapido
+        expr: |
+          (1 - (
+            sum(rate(
+              orders_confirm_seconds_bucket{le="0.1"}[1h]))
+            / sum(rate(
+              orders_confirm_seconds_count[1h]))
+          )) > (14.4 * 0.01)
+        for: 5m
+        labels: { severidade: pagina }
+        annotations:
+          resumo: "orders.confirm queimando o orçamento 14x"
