@@ -6,6 +6,11 @@
   <a href="en/README.md"><img src="https://img.shields.io/badge/EN-English-6b7280?style=for-the-badge" alt="English"></a>
 </p>
 
+
+<p align="center">
+  <a href="pt/v1/"><img src="https://img.shields.io/badge/v1-API-009739?style=for-the-badge" alt="Volume 1 · API Spring Boot"></a>
+  <a href="pt/v2/"><img src="https://img.shields.io/badge/v2-Producao-009739?style=for-the-badge" alt="Volume 2 · Produção"></a>
+</p>
 <p align="center">
   <a href="https://www.pensarbem.com.br/java-one"><img src="docs/covers/java-one.png" alt="Capa Java One" width="180"></a>
   <a href="https://www.pensarbem.com.br/java-one-v2"><img src="docs/covers/java-one-v2.png" alt="Capa Java One volume 2" width="180"></a>
@@ -14,15 +19,10 @@
 
 A Aurora Comércio precisa de um catálogo que outra empresa consiga chamar. O volume 1 ensina Java construindo essa API: do primeiro `println` ao JWT, passando por Spring Boot, JPA, validação e teste. O volume 2 pega a mesma API no ar e trata o que o CRUD não ensina — consulta que dói, cache, fila, carga, o rastilho do OpenTelemetry.
 
-<p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one)
-  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HK8KY66C)
-  [![English edition](https://img.shields.io/badge/English-edition-1D4ED8?style=for-the-badge)](https://www.pensarbem.com.br/java-one-en)
-</p>
-<p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-v2)
-  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HRVFBHTW)
-</p>
+| Volume | Código | Livro |
+|---|---|---|
+| **1 · API Spring Boot** | [abrir](pt/v1/) | [prévia](https://www.pensarbem.com.br/java-one) · [Amazon](https://www.amazon.com.br/dp/B0HK8KY66C) · [English](https://www.pensarbem.com.br/java-one-en) |
+| **2 · Produção** | [abrir](pt/v2/) | [prévia](https://www.pensarbem.com.br/java-one-v2) · [Amazon](https://www.amazon.com.br/dp/B0HRVFBHTW) |
 
 ## O sistema que os dois volumes constroem
 
@@ -48,9 +48,9 @@ flowchart TB
 
 No volume 1 cada camada aparece quando o projeto precisa dela: primeiro o programa roda, depois o objeto, depois o banco, depois a rota, depois o token. Nada de XML mágico no capítulo 2. No volume 2 a API já existe; o problema é ela continuar existindo na sexta à noite.
 
-## Como acompanhar o livro
+## Rodar
 
-O e-book ensina; esta pasta deixa o programa rodando. Entre em `pt/v1`, construa a imagem e abra um terminal nela. Cada capítulo do livro tem uma pasta de exemplos — a versão do arquivo **naquele ponto da história**, não a versão final.
+O livro está em pensarbem.com.br. Aqui é o laboratório: o código da página, na ordem dos capítulos. Entre em `pt/v1`, monte a imagem e abra um terminal.
 
 ```bash
 cd pt/v1
@@ -58,7 +58,7 @@ docker build -t livro .
 docker run --rm -it -v "${PWD}:/projeto" livro bash
 ```
 
-No PowerShell o volume é `"${PWD}:/projeto"`. O projeto final, quando existe, é o sistema inteiro no estado do último capítulo — útil para ver o desenho completo depois de ter construído as peças.
+No PowerShell o volume fica `"${PWD}:/projeto"`. Quando tem `projeto-final/` (ou `projeto/`), é o sistema no último capítulo.
 
 
 O volume 2 vive em [`pt/v2/`](pt/v2/).

@@ -6,6 +6,11 @@
   <a href="README.md"><img src="https://img.shields.io/badge/EN-English-1D4ED8?style=for-the-badge" alt="English"></a>
 </p>
 
+
+<p align="center">
+  <a href="../pt/v1/"><img src="https://img.shields.io/badge/v1-API-009739?style=for-the-badge" alt="Volume 1 · Spring Boot API"></a>
+  <a href="../pt/v2/"><img src="https://img.shields.io/badge/v2-Production-009739?style=for-the-badge" alt="Volume 2 · Production"></a>
+</p>
 <p align="center">
   <a href="https://www.pensarbem.com.br/java-one-en"><img src="../docs/covers/java-one-en.png" alt="Java One cover" width="180"></a>
   <a href="https://www.pensarbem.com.br/java-one-v2"><img src="../docs/covers/java-one-v2-en.png" alt="Java One volume 2 cover" width="180"></a>
@@ -14,14 +19,10 @@
 
 Aurora Commerce needs a catalog another company can call. Volume 1 teaches Java by building that API: from the first `println` to JWT, through Spring Boot, JPA, validation and tests. Volume 2 takes the same live API and deals with what CRUD never taught — the query that hurts, cache, queue, load, the OpenTelemetry trail.
 
-<p align="center">
-  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-en)
-  [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HK8KY66C)
-</p>
-<p align="center">
-  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/java-one-v2)
-  [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HRVFBHTW)
-</p>
+| Volume | Code | Book |
+|---|---|---|
+| **1 · Spring Boot API** | [open](../pt/v1/) | [preview](https://www.pensarbem.com.br/java-one-en) · [Amazon](https://www.amazon.com.br/dp/B0HK8KY66C) |
+| **2 · Production** | [open](../pt/v2/) | [preview](https://www.pensarbem.com.br/java-one-v2) · [Amazon](https://www.amazon.com.br/dp/B0HRVFBHTW) |
 
 ## The system the two volumes build
 
@@ -45,9 +46,9 @@ flowchart TB
 ```
 
 
-## How to follow the book
+## Run this
 
-The e-book teaches; this folder lets the program run. Open `pt/v1`, build the image and start a shell. Each chapter has an examples folder — the file **as it stood at that point in the story**, not the finished system.
+The book is at pensarbem.com.br. This folder is the lab: code from each page, in chapter order. Open `pt/v1`, build the image, start a shell.
 
 ```bash
 cd pt/v1
@@ -55,7 +56,7 @@ docker build -t book .
 docker run --rm -it -v "${PWD}:/projeto" book bash
 ```
 
-In PowerShell the volume is `"${PWD}:/projeto"`. The final project, when present, is the whole system at the last chapter — useful once you have built the pieces.
+In PowerShell the volume is `"${PWD}:/projeto"`. If `projeto-final/` (or `projeto/`) is there, that is the system at the last chapter.
 
 
 Volume 2 lives in [`pt/v2/`](../pt/v2/).
